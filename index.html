@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authentica Wealth | Multi Family Office Independente</title>
+  <meta name="description" content="Authentica Wealth — Multi Family Office independente. Assessoria patrimonial baseada em confiança, transparência e personalização. Construindo patrimônio com autenticidade.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:         #2d3748;
+      --primary-dark:    #1a202c;
+      --primary-medium:  #4a5568;
+      --primary-light:   #718096;
+      --accent:          #c9a84c;
+      --accent-light:    #e4c770;
+      --bg-light:        #f8f9fa;
+      --bg-white:        #ffffff;
+      --text-dark:       #2d3748;
+      --text-medium:     #4a5568;
+      --text-light:      #718096;
+      --border:          #e2e8f0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+      color: var(--text-dark);
+      background: var(--bg-white);
+      overflow-x: hidden;
+    }
+
+    /* ───────── NAV ───────── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.4rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.35s ease;
+    }
+
+    .nav.scrolled {
+      background: rgba(26, 32, 44, 0.97);
+      backdrop-filter: blur(12px);
+      padding: 0.9rem 2.5rem;
+      box-shadow: 0 2px 30px rgba(0,0,0,0.35);
+    }
+
+    .nav-logo { display: flex; align-items: center; }
+    .nav-logo svg { height: 42px; width: auto; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-cta {
+      background: var(--accent) !important;
+      color: var(--primary-dark) !important;
+      padding: 0.55rem 1.4rem !important;
+      border-radius: 2px;
+      font-weight: 700 !important;
+    }
+
+    .nav-cta:hover { background: var(--accent-light) !important; }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: white;
+      transition: all 0.3s;
+      border-radius: 1px;
+    }
+
+    /* ───────── MOBILE MENU ───────── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--primary-dark);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.25rem;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .mobile-menu a:hover { color: var(--accent); }
+
+    .mobile-close {
+      position: absolute;
+      top: 1.5rem; right: 1.75rem;
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.6);
+      font-size: 1.75rem;
+      cursor: pointer;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+
+    .mobile-close:hover { color: white; }
+
+    /* ───────── HERO ───────── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      background: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-gradient {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 80% at 20% 60%, rgba(45,55,72,0.6) 0%, rgba(26,32,44,1) 65%);
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.025;
+      background-image: repeating-linear-gradient(
+        -50deg,
+        rgba(255,255,255,1) 0px, rgba(255,255,255,1) 1px,
+        transparent 1px, transparent 64px
+      );
+    }
+
+    .hero-top-line {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent 0%, var(--accent) 40%, transparent 100%);
+    }
+
+    .hero-deco-chart {
+      position: absolute;
+      right: 5%;
+      bottom: 8%;
+      opacity: 0.055;
+      pointer-events: none;
+    }
+
+    .hero-deco-circle {
+      position: absolute;
+      top: 15%;
+      right: 12%;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.12);
+      pointer-events: none;
+    }
+
+    .hero-deco-circle2 {
+      position: absolute;
+      top: 22%;
+      right: 19%;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.08);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 9rem 2.5rem 5rem;
+      width: 100%;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero-headline {
+      font-size: clamp(2.6rem, 6.5vw, 4.75rem);
+      font-weight: 800;
+      color: white;
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      margin-bottom: 1.25rem;
+      max-width: 680px;
+    }
+
+    .hero-headline .accent { color: var(--accent); }
+
+    .hero-slogan {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      font-style: italic;
+      letter-spacing: 0.5px;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-description {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.9;
+      max-width: 500px;
+      margin-bottom: 3rem;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 4.5rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--accent);
+      color: var(--primary-dark);
+      padding: 0.9rem 2.1rem;
+      border-radius: 2px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.22s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(201,168,76,0.4);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: transparent;
+      color: rgba(255,255,255,0.8);
+      padding: 0.9rem 2.1rem;
+      border-radius: 2px;
+      border: 1px solid rgba(255,255,255,0.25);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.22s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 3.5rem;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      flex-wrap: wrap;
+    }
+
+    .hero-stat-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-stat-label {
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* ───────── SECTION COMMONS ───────── */
+    .section { padding: 6.5rem 2.5rem; }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: var(--accent);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 26px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .section-title.light { color: white; }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      line-height: 1.85;
+      max-width: 580px;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-subtitle.light { color: rgba(255,255,255,0.58); }
+
+    /* ───────── ABOUT ───────── */
+    .about-section { background: var(--bg-white); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5.5rem;
+      align-items: center;
+    }
+
+    .about-body {
+      font-size: 0.92rem;
+      color: var(--text-medium);
+      line-height: 1.95;
+      margin-bottom: 1rem;
+    }
+
+    .badges {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      color: var(--text-medium);
+      padding: 0.45rem 1rem;
+      border-radius: 2px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .badge-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .about-card {
+      background: var(--primary);
+      padding: 3rem 2.75rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent) 0%, transparent 100%);
+    }
+
+    .about-card-deco1 {
+      position: absolute;
+      bottom: -30px; right: -30px;
+      width: 160px; height: 160px;
+      border: 2px solid rgba(201,168,76,0.15);
+      border-radius: 50%;
+    }
+
+    .about-card-deco2 {
+      position: absolute;
+      bottom: 30px; right: 30px;
+      width: 100px; height: 100px;
+      border: 1px solid rgba(201,168,76,0.1);
+      border-radius: 50%;
+    }
+
+    .about-card blockquote {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.85;
+      font-style: italic;
+      margin-bottom: 1.75rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-card blockquote strong {
+      color: white;
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    .about-card-label {
+      font-size: 0.65rem;
+      color: var(--accent);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ───────── SPECIALTIES ───────── */
+    .specialties-section { background: var(--primary-dark); }
+
+    .specialties-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.07);
+      overflow: hidden;
+    }
+
+    .specialty-card {
+      background: var(--primary-dark);
+      padding: 2.25rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      transition: background 0.25s ease;
+    }
+
+    .specialty-card:hover { background: rgba(45,55,72,0.9); }
+
+    .specialty-icon {
+      width: 38px;
+      height: 38px;
+      color: var(--accent);
+    }
+
+    .specialty-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: white;
+      letter-spacing: 0.3px;
+    }
+
+    .specialty-desc {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.75;
+    }
+
+    /* ───────── DIFFERENTIALS ───────── */
+    .differentials-section { background: var(--bg-light); }
+
+    .differentials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .diff-card {
+      background: white;
+      padding: 2.75rem 2.25rem;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .diff-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .diff-card:hover::after { transform: scaleX(1); }
+
+    .diff-card:hover {
+      box-shadow: 0 10px 50px rgba(45,55,72,0.1);
+      transform: translateY(-5px);
+    }
+
+    .diff-number {
+      font-size: 4rem;
+      font-weight: 800;
+      color: rgba(201,168,76,0.12);
+      line-height: 1;
+      margin-bottom: 1.25rem;
+      letter-spacing: -2px;
+    }
+
+    .diff-icon {
+      width: 44px;
+      height: 44px;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+
+    .diff-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.3px;
+    }
+
+    .diff-text {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 1.85;
+    }
+
+    /* ───────── VALUES ───────── */
+    .values-section {
+      background: var(--primary);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .values-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -50deg,
+        rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px,
+        transparent 1px, transparent 55px
+      );
+    }
+
+    .values-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .values-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .values-header .eyebrow {
+      justify-content: center;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .value-card {
+      text-align: center;
+      padding: 3.25rem 2rem;
+      border: 1px solid rgba(255,255,255,0.09);
+      transition: all 0.3s;
+    }
+
+    .value-card:hover {
+      border-color: rgba(201,168,76,0.4);
+      background: rgba(201,168,76,0.04);
+    }
+
+    .value-icon {
+      width: 52px;
+      height: 52px;
+      color: var(--accent);
+      margin: 0 auto 1.5rem;
+    }
+
+    .value-name {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: white;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .value-desc {
+      font-size: 0.83rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.85;
+    }
+
+    /* ───────── TEAM ───────── */
+    .team-section { background: var(--bg-white); }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 5.5rem;
+      align-items: center;
+    }
+
+    .team-photo-wrap {
+      position: relative;
+    }
+
+    .team-photo-placeholder {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      position: relative;
+      width: 100%;
+      padding-top: 115%;
+      overflow: hidden;
+    }
+
+    .team-photo-placeholder::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent) 0%, transparent 100%);
+    }
+
+    .team-photo-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .initials-circle {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 2px;
+      border: 2px solid rgba(201,168,76,0.2);
+    }
+
+    .team-name {
+      font-size: 0.7rem;
+      color: var(--text-light);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .team-info-section .section-title {
+      font-size: 1.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .team-role {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 2rem;
+    }
+
+    .team-bio {
+      font-size: 0.92rem;
+      color: var(--text-medium);
+      line-height: 1.95;
+      margin-bottom: 2.5rem;
+    }
+
+    .team-contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      color: var(--text-dark);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .contact-link:hover { color: var(--accent); }
+
+    .contact-icon-wrap {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .contact-link:hover .contact-icon-wrap {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+
+    /* ───────── CTA ───────── */
+    .cta-section {
+      background: var(--primary-dark);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent) 50%, transparent);
+    }
+
+    .cta-inner {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .cta-inner .eyebrow { justify-content: center; }
+
+    .cta-title {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      font-weight: 800;
+      color: white;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+      margin-bottom: 1.25rem;
+    }
+
+    .cta-subtitle {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.85;
+      margin-bottom: 2.75rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #25d366;
+      color: white;
+      padding: 0.9rem 2.1rem;
+      border-radius: 2px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.22s;
+    }
+
+    .btn-whatsapp:hover {
+      background: #20bc5b;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(37,211,102,0.35);
+    }
+
+    /* ───────── FOOTER ───────── */
+    .footer {
+      background: #111827;
+      padding: 3.25rem 2.5rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-logo svg { height: 36px; width: auto; }
+
+    .footer-copy {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 1px;
+    }
+
+    .footer-disclaimer {
+      max-width: 1200px;
+      margin: 0 auto;
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.18);
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    /* ───────── ANIMATIONS ───────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .d1 { transition-delay: 0.1s; }
+    .d2 { transition-delay: 0.2s; }
+    .d3 { transition-delay: 0.3s; }
+    .d4 { transition-delay: 0.4s; }
+    .d5 { transition-delay: 0.5s; }
+    .d6 { transition-delay: 0.6s; }
+    .d7 { transition-delay: 0.7s; }
+    .d8 { transition-delay: 0.8s; }
+
+    /* ───────── RESPONSIVE ───────── */
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .about-grid,
+      .team-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-card { order: -1; }
+      .differentials-grid { grid-template-columns: 1fr; }
+      .specialties-grid { grid-template-columns: repeat(2, 1fr); }
+      .values-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .section { padding: 4.5rem 1.5rem; }
+      .hero-content { padding: 7.5rem 1.5rem 4rem; }
+      .specialties-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 2rem; }
+      .nav { padding: 1.2rem 1.5rem; }
+      .nav.scrolled { padding: 0.8rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="closeMobileMenu()">&#x2715;</button>
+  <a href="#sobre" onclick="closeMobileMenu()">Sobre</a>
+  <a href="#especialidades" onclick="closeMobileMenu()">Especialidades</a>
+  <a href="#diferenciais" onclick="closeMobileMenu()">Diferenciais</a>
+  <a href="#equipe" onclick="closeMobileMenu()">Equipe</a>
+  <a href="#contato" onclick="closeMobileMenu()">Contato</a>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav">
+  <a class="nav-logo" href="#inicio" aria-label="Authentica Wealth">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 120" height="100%">
+      <g transform="translate(10,0)">
+        <path d="M 30,95 L 30,50 L 42,50 L 42,95 Z" fill="white" opacity="0.55"/>
+        <path d="M 50,95 L 50,25 L 62,25 L 62,95 Z" fill="white"/>
+        <path d="M 70,95 L 70,35 L 82,15 L 82,95 Z" fill="white"/>
+        <rect x="20" y="99" width="72" height="5" rx="2" fill="white"/>
+      </g>
+      <g transform="translate(125,0)">
+        <text x="0" y="58" style="font-family:'Montserrat','Helvetica Neue',Arial,sans-serif;font-size:32px;font-weight:700;fill:white;letter-spacing:2px">AUTHENTICA</text>
+        <text x="3" y="88" style="font-family:'Montserrat','Helvetica Neue',Arial,sans-serif;font-size:16px;font-weight:400;fill:rgba(255,255,255,0.85);letter-spacing:12px">WEALTH</text>
+      </g>
+    </svg>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#especialidades">Especialidades</a></li>
+    <li><a href="#diferenciais">Diferenciais</a></li>
+    <li><a href="#equipe">Equipe</a></li>
+    <li><a href="#contato" class="nav-cta">Fale Conosco</a></li>
+  </ul>
+
+  <button class="nav-hamburger" onclick="openMobileMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ─────────────────── HERO ─────────────────── -->
+<section class="hero" id="inicio">
+  <div class="hero-gradient"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-top-line"></div>
+  <div class="hero-deco-circle"></div>
+  <div class="hero-deco-circle2"></div>
+
+  <!-- Large decorative chart -->
+  <div class="hero-deco-chart">
+    <svg viewBox="0 0 120 140" width="340" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 0,130 L 0,80 L 18,80 L 18,130 Z" fill="white"/>
+      <path d="M 28,130 L 28,45 L 46,45 L 46,130 Z" fill="white"/>
+      <path d="M 56,130 L 56,55 L 74,10 L 74,130 Z" fill="white"/>
+      <rect x="-5" y="134" width="90" height="6" rx="3" fill="white"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Multi Family Office Independente</div>
+
+    <h1 class="hero-headline">
+      Patrimônio gerido<br>
+      com <span class="accent">propósito</span><br>
+      e <span class="accent">precisão</span>
+    </h1>
+
+    <p class="hero-slogan">"Construindo patrimônio com autenticidade."</p>
+
+    <p class="hero-description">
+      Assessoria patrimonial personalizada para profissionais, empresários e famílias que buscam construir, proteger e perpetuar seu patrimônio com total confiança.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#contato" class="btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.6 19.79 19.79 0 0 1 1.6 5.05 2 2 0 0 1 3.59 3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10.61a16 16 0 0 0 6 6l.97-.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 18z"/>
+        </svg>
+        Fale com um Especialista
+      </a>
+      <a href="#sobre" class="btn-outline">Conhecer mais</a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-value">R$&nbsp;500k+</div>
+        <div class="hero-stat-label">Ticket mínimo</div>
+      </div>
+      <div>
+        <div class="hero-stat-value">9</div>
+        <div class="hero-stat-label">Especialidades</div>
+      </div>
+      <div>
+        <div class="hero-stat-value">100%</div>
+        <div class="hero-stat-label">Independente</div>
+      </div>
+      <div>
+        <div class="hero-stat-value">360°</div>
+        <div class="hero-stat-label">Visão patrimonial</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── ABOUT ─────────────────── -->
+<section class="section about-section" id="sobre">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <div class="eyebrow fade-up">Quem somos</div>
+        <h2 class="section-title fade-up d1">Uma visão completa<br>do seu patrimônio</h2>
+        <p class="about-body fade-up d2">
+          A Authentica Wealth é um Multi Family Office independente dedicado a simplificar o universo financeiro e entregar soluções estratégicas alinhadas aos objetivos de vida de cada cliente.
+        </p>
+        <p class="about-body fade-up d3">
+          Com uma abordagem verdadeiramente personalizada, nossa missão é ajudar nossos clientes a alcançar seus objetivos com tranquilidade e eficiência — oferecendo clareza e segurança em cada decisão financeira.
+        </p>
+        <div class="badges fade-up d4">
+          <span class="badge"><span class="badge-dot"></span>Independente</span>
+          <span class="badge"><span class="badge-dot"></span>Personalizado</span>
+          <span class="badge"><span class="badge-dot"></span>Transparente</span>
+          <span class="badge"><span class="badge-dot"></span>Multi Family Office</span>
+        </div>
+      </div>
+
+      <div class="fade-up d2">
+        <div class="about-card">
+          <div class="about-card-deco1"></div>
+          <div class="about-card-deco2"></div>
+          <blockquote>
+            "Ser referência em gestão patrimonial personalizada, ajudando clientes a
+            <strong>construir, preservar e perpetuar</strong> seu patrimônio com confiança,
+            transparência e excelência."
+          </blockquote>
+          <div class="about-card-label">Visão — Authentica Wealth</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── SPECIALTIES ─────────────────── -->
+<section class="section specialties-section" id="especialidades">
+  <div class="section-inner">
+    <div style="margin-bottom:3.5rem">
+      <div class="eyebrow fade-up">O que fazemos</div>
+      <h2 class="section-title light fade-up d1">Nossas Especialidades</h2>
+      <p class="section-subtitle light fade-up d2">Uma plataforma completa de soluções para proteger e multiplicar seu patrimônio.</p>
+    </div>
+
+    <div class="specialties-grid">
+
+      <div class="specialty-card fade-up">
+        <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <path d="M3 9h18M9 21V9"/>
+        </svg>
+        <div class="specialty-name">Renda Fixa</div>
+        <div class="specialty-desc">CDBs, Tesouro Direto, Debêntures e outros instrumentos selecionados com rigor analítico.</div>
+      </div>
+
+      <div class="specialty-card fade-up d1">
+        <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+          <polyline points="16 7 22 7 22 13"/>
+        </svg>
+        <div class="specialty-name">Renda Variável</div>
+        <div class="specialty-desc">Estratégias em ações, FIIs e ETFs com gestão ativa e foco no crescimento sustentável.</div>
+      </div>
+
+      <div class="specialty-card fade-up d2">
+        <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <div class="specialty-name">Previdência</div>
+        <div class="specialty-desc">PGBL e VGBL com gestão eficiente, planejamento tributário e foco na segurança do futuro.</div>
+      </div>
+
+      <div class="specialty-card fade-up d1">
+        <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <div class="specialty-name">Sucessório / Holding</div>
+        <div class="specialty-desc">Estruturação de holdings familiares e planejamento sucessório para preservar o legado.</div>
+      </div>
+
+      <div class="specialty-card fade-up d2">
+        <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+        <div class="specialty-name">Câmbio &amp; Hedge</div>
+        <div class="specialty-desc">Proteção contra riscos cambiais e estratégias de hedge para preservar o valor real.</div>
+      </div>
+
+      <div class="specialty-card fade-up d3">
+        <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/>
+        </svg>
+        <div class="specialty-name">Multimercado</div>
+        <div class="specialty-desc">Fundos e estratégias diversificadas com exposição a múltiplos mercados e classes de ativos.</div>
+      </div>
+
+      <div class="specialty-card fade-up d2">
+        <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+        <div class="specialty-name">Internacional / Offshore</div>
+        <div class="specialty-desc">Diversificação geográfica com investimentos em mercados internacionais e estruturas offshore.</div>
+      </div>
+
+      <div class="specialty-card fade-up d3">
+        <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+          <line x1="1" y1="10" x2="23" y2="10"/>
+        </svg>
+        <div class="specialty-name">Crédito Privado</div>
+        <div class="specialty-desc">Debêntures, CRIs, CRAs e outros instrumentos com análise criteriosa de risco e retorno.</div>
+      </div>
+
+      <div class="specialty-card fade-up d4">
+        <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <div class="specialty-name">Imobiliário</div>
+        <div class="specialty-desc">FIIs, LCIs e investimentos estruturados para geração de renda e valorização de longo prazo.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── DIFFERENTIALS ─────────────────── -->
+<section class="section differentials-section" id="diferenciais">
+  <div class="section-inner">
+    <div style="max-width:580px;margin-bottom:3.5rem">
+      <div class="eyebrow fade-up">Por que a Authentica</div>
+      <h2 class="section-title fade-up d1">O que nos diferencia</h2>
+      <p class="section-subtitle fade-up d2" style="margin-bottom:0">
+        Nossa abordagem combina expertise técnica com atendimento verdadeiramente personalizado, colocando seus interesses sempre em primeiro lugar.
+      </p>
+    </div>
+
+    <div class="differentials-grid">
+
+      <div class="diff-card fade-up">
+        <div class="diff-number">01</div>
+        <svg class="diff-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <div class="diff-title">Atendimento Personalizado</div>
+        <div class="diff-text">Cada cliente recebe uma estratégia única, construída a partir de uma análise aprofundada de seus objetivos, perfil de risco e horizonte de investimento.</div>
+      </div>
+
+      <div class="diff-card fade-up d2">
+        <div class="diff-number">02</div>
+        <svg class="diff-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <div class="diff-title">Total Transparência</div>
+        <div class="diff-text">Você sabe exatamente onde seu dinheiro está, por quê e quanto custa. Sem letras miúdas, sem surpresas — relatórios claros e comunicação direta.</div>
+      </div>
+
+      <div class="diff-card fade-up d3">
+        <div class="diff-number">03</div>
+        <svg class="diff-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+        <div class="diff-title">Independência Total</div>
+        <div class="diff-text">Como MFO independente, não temos vínculo com gestoras ou distribuidoras. Nossas recomendações são guiadas exclusivamente pelo seu melhor interesse.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── VALUES ─────────────────── -->
+<section class="section values-section">
+  <div class="section-inner values-inner">
+
+    <div class="values-header">
+      <div class="eyebrow fade-up">Nossa essência</div>
+      <h2 class="section-title light fade-up d1">Valores que nos guiam</h2>
+    </div>
+
+    <div class="values-grid">
+
+      <div class="value-card fade-up">
+        <svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+        <div class="value-name">Confiança</div>
+        <div class="value-desc">Construímos relacionamentos de longo prazo fundamentados na confiança mútua. Somos o parceiro que você pode contar em qualquer cenário de mercado.</div>
+      </div>
+
+      <div class="value-card fade-up d2">
+        <svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <div class="value-name">Transparência</div>
+        <div class="value-desc">Comunicação clara e honesta em todas as etapas. Você terá sempre visibilidade total sobre suas finanças e sobre nossas recomendações.</div>
+      </div>
+
+      <div class="value-card fade-up d3">
+        <svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+        <div class="value-name">Excelência</div>
+        <div class="value-desc">Buscamos constantemente as melhores soluções do mercado, combinando rigor técnico com um serviço que supera expectativas a cada interação.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── TEAM ─────────────────── -->
+<section class="section team-section" id="equipe">
+  <div class="section-inner">
+    <div class="team-grid">
+
+      <div class="team-photo-wrap fade-up">
+        <div class="team-photo-placeholder">
+          <div class="team-photo-inner">
+            <div class="initials-circle">RC</div>
+            <div class="team-name">Ricardo Cabrera</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-info-section">
+        <div class="eyebrow fade-up">Quem cuida do seu patrimônio</div>
+        <h2 class="section-title fade-up d1">Ricardo de Oliveira Cabrera</h2>
+        <div class="team-role fade-up d2">Especialista em Gestão Patrimonial</div>
+        <p class="team-bio fade-up d3">
+          Com expertise em gestão patrimonial e planejamento financeiro, Ricardo Cabrera lidera a Authentica Wealth com foco em oferecer soluções personalizadas que transformam os objetivos de vida dos clientes em estratégias financeiras eficientes e sustentáveis. Sua abordagem combina análise técnica apurada com um atendimento próximo e humanizado.
+        </p>
+
+        <div class="team-contacts fade-up d4">
+          <a href="https://wa.me/5511951721944" class="contact-link" target="_blank" rel="noopener">
+            <span class="contact-icon-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+            </span>
+            (11) 95172-1944
+          </a>
+
+          <a href="mailto:ricardo@authenticaa.com.br" class="contact-link">
+            <span class="contact-icon-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </span>
+            ricardo@authenticaa.com.br
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── CTA ─────────────────── -->
+<section class="section cta-section" id="contato">
+  <div class="section-inner">
+    <div class="cta-inner">
+      <div class="eyebrow fade-up">Próximo passo</div>
+      <h2 class="cta-title fade-up d1">
+        Pronto para uma gestão<br>patrimonial de excelência?
+      </h2>
+      <p class="cta-subtitle fade-up d2">
+        Agende uma conversa sem compromisso com Ricardo Cabrera e descubra como a Authentica Wealth pode ajudá-lo a alcançar seus objetivos financeiros com tranquilidade.
+      </p>
+      <div class="cta-actions fade-up d3">
+        <a href="https://wa.me/5511951721944" class="btn-whatsapp" target="_blank" rel="noopener">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Falar no WhatsApp
+        </a>
+        <a href="mailto:ricardo@authenticaa.com.br" class="btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          Enviar E-mail
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── FOOTER ─────────────────── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 120" height="100%">
+        <g transform="translate(10,0)">
+          <path d="M 30,95 L 30,50 L 42,50 L 42,95 Z" fill="white" opacity="0.4"/>
+          <path d="M 50,95 L 50,25 L 62,25 L 62,95 Z" fill="white" opacity="0.65"/>
+          <path d="M 70,95 L 70,35 L 82,15 L 82,95 Z" fill="white" opacity="0.9"/>
+          <rect x="20" y="99" width="72" height="5" rx="2" fill="white" opacity="0.5"/>
+        </g>
+        <g transform="translate(125,0)">
+          <text x="0" y="58" style="font-family:'Montserrat','Helvetica Neue',Arial,sans-serif;font-size:32px;font-weight:700;fill:white;letter-spacing:2px">AUTHENTICA</text>
+          <text x="3" y="88" style="font-family:'Montserrat','Helvetica Neue',Arial,sans-serif;font-size:16px;font-weight:400;fill:rgba(255,255,255,0.45);letter-spacing:12px">WEALTH</text>
+        </g>
+      </svg>
+    </div>
+    <div class="footer-copy">© 2026 Authentica Wealth. Todos os direitos reservados.</div>
+  </div>
+  <p class="footer-disclaimer">
+    A Authentica Wealth é um Multi Family Office independente. As informações contidas neste site têm caráter meramente informativo e não constituem oferta ou recomendação de investimento. Investimentos envolvem riscos e podem resultar em perdas. Rentabilidade passada não é garantia de retorno futuro.
+  </p>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // Mobile menu
+  function openMobileMenu() {
+    document.getElementById('mobileMenu').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMobileMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Scroll-triggered fade-up animations
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
+
+  const fadeEls = document.querySelectorAll('.fade-up');
+  fadeEls.forEach(el => observer.observe(el));
+
+  // Ensure all elements are rendered visible for screenshots and accessibility
+  setTimeout(() => fadeEls.forEach(el => el.classList.add('visible')), 300);
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        window.scrollTo({ top: target.getBoundingClientRect().top + scrollY - 80, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
